@@ -1,0 +1,87 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Class="MosaicaApp.ProductPage"
+             mc:Ignorable="d">
+	<DockPanel Background="#FFFFFF" Margin="10">
+		<TextBlock Text="Список продукции"
+				   FontSize="20"
+				   FontWeight="Bold"
+				   Foreground="#546F94"
+				   DockPanel.Dock="Top"
+				   Margin="0,0,0,10"/>
+		<StackPanel DockPanel.Dock="Top"
+					Orientation="Horizontal"
+					Spacing="8"
+					Margin="0,0,0,10">
+			<Button Content="Добавить" Click="Add_Click"
+					Background="#546F94" Foreground="White" Width="120"/>
+			<Button Content="Редактировать" Click="Edit_Click"
+					Background="#546F94" Foreground="White" Width="120"/>
+			<Button Content="Удалить" Click="Delete_Click"
+					Background="#546F94" Foreground="White" Width="120"/>
+		</StackPanel>
+		<ScrollViewer>
+			<ListBox x:Name="MainListBox"
+					 BorderBrush="#ABCFCE"
+					 BorderThickness="1"
+					 Padding="5"
+					 SelectedItem="{Binding SelectedProduct, Mode=TwoWay}">
+				<ListBox.ItemTemplate>
+					<DataTemplate>
+						<Border BorderThickness="1"
+								BorderBrush="#546F94"
+								Padding="10"
+								Margin="0,0,0,10"
+								Background="#ABCFCE"
+								CornerRadius="2">
+							<Grid>
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="*"/>
+									<ColumnDefinition Width="Auto"/>
+								</Grid.ColumnDefinitions>
+								<StackPanel Orientation="Vertical" Spacing="2">
+									<TextBlock FontSize="16" FontWeight="Bold">
+										<Run Text="{Binding Type.Name}" />
+										<Run Text=" | " />
+										<Run Text="{Binding Name}" />
+									</TextBlock>
+									<TextBlock Text="Артикул:" FontSize="12"/>
+									<TextBlock Text="{Binding Id}" FontSize="12" Margin="0,0,0,4"/>
+									<TextBlock Text="Мин. стоимость партнёра (₽):" FontSize="12"/>
+									<TextBlock Text="{Binding MinPartnerPrice, StringFormat='{}{0:F2}'}"
+											   FontSize="12" Margin="0,0,0,4"/>
+									<TextBlock Text="Ширина рулона (м):" FontSize="12"/>
+									<TextBlock Text="{Binding RollWidth, StringFormat='{}{0:F2}'}" FontSize="12"/>
+								</StackPanel>
+								<StackPanel Grid.Column="1"
+											VerticalAlignment="Center"
+											HorizontalAlignment="Right"
+											Spacing="6">
+									<TextBlock Text="Стоимость (₽)"
+											   FontWeight="Bold"
+											   FontSize="13"
+											   Foreground="#546F94"
+											   HorizontalAlignment="Center"/>
+									<TextBlock Text="{Binding Cost, StringFormat='{}{0:F2}'}"
+											   FontWeight="Bold"
+											   FontSize="15"
+											   Foreground="#546F94"
+											   HorizontalAlignment="Center"/>
+									<Button Content="Состав"
+											Background="#546F94"
+											Foreground="White"
+											Margin="15,5,0,0"
+											Width="75"
+											Tag="{Binding Id}"
+											Click="OpenMaterials_Click"/>
+								</StackPanel>
+							</Grid>
+						</Border>
+					</DataTemplate>
+				</ListBox.ItemTemplate>
+			</ListBox>
+		</ScrollViewer>
+	</DockPanel>
+</UserControl>
